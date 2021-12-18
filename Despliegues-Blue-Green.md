@@ -1,5 +1,7 @@
 Tomado de
+
 Jayendra's Cloud Certification Blog
+
 [AWS Blue Green Deployment - Certification](https://jayendrapatil.com/aws-blue-green-deployment/#google_vignette)
 
 # Tabla de Contenido
@@ -57,6 +59,22 @@ Jayendra's Cloud Certification Blog
 
 # Técnicas de Despliegue
 
+## DNS Routing usando Route 53
+
+* El servicio DNS de Route 53 puede ayudar a cambiar el tráfico de el entorno Blue al entorno Green y viceversa, si es necesario un roll back.
+* Rout 53 puede ayudar a cambiar el tráfico completamente o a través de una distribución de pesos.
+* Distribución de pesos
+  * Ayuda a distribuir un porcentaje del tráfico para que vara al entorno green y gradualmente actualiza los pesos hasta que el entorno green lleva todo el tráfico de producción.
+  * Provee la habilidad de realizar un análisis Canary donde un pequeño porcentaje del tráfico productivo es colocando en un nuevo entorno.
+  * Ayuda a administrar el costo usando auto escalamiento para las instancias a escalar basado en la demanda actual.
+* Route 53 puede manejar direcciones Públicas o IP elásticas, Elastic Load Balancing, Capas Web de entornos Elastic Beanstalk, etc.
+
+
+
 ![DNS Routing usando Route53](https://jayendrapatil.com/wp-content/uploads/2017/03/Screen-Shot-2018-04-01-at-12.25.05-PM.png)
 
+
+## Auto Scaling Group Swap Behind Elastic Load Balancer 
+
+![Auto Scaling Group Swap Behind Elastic Load Balancer](https://jayendrapatil.com/wp-content/uploads/2017/03/AWS-Blue-Green-Deployment-Auto-Scaling-Group.png)
 
