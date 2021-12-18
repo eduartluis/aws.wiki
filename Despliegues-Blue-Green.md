@@ -1,7 +1,7 @@
 # Tabla de Contenido
 
-* [Despliegues Blue Green en AWS](https://github.com/eduartluis/aws/wiki/_new#despliegues-blue-green-en-aws)
-> * [Servicios AWS](https://github.com/eduartluis/aws/wiki/_new#servicios-aws)
+* [Despliegues Blue Green en AWS](#despliegues-blue-green-en-aws)
+> * [Servicios AWS](#servicios-aws)
 > * Técnicas de Despliegue
 > * Laboratorios
 > * Preguntas de Práctica Certificación AWS
