@@ -1,0 +1,42 @@
+# Tabla de Contenido
+
+* [Despliegues Blue Green en AWS](https://github.com/eduartluis/aws/wiki/_new#despliegues-blue-green-en-aws)
+> * [Servicios AWS](https://github.com/eduartluis/aws/wiki/_new#servicios-aws)
+> * Técnicas de Despliegue
+> * Laboratorios
+> * Preguntas de Práctica Certificación AWS
+
+# Despliegues Blue Green en AWS
+
+* Los despliegues Blue/Green proporcionan liberaciones casi sin indisponibilidad y capacidades de roll back
+* Los despliegues Blue/Green funcionan cambiando el trafico entre dos entornos idénticos que ejecutan dos versiones diferentes de la aplicación.
+  * El Blue representa el entorno de la versión actual de la aplicación que atiende el trafico en producción
+  * En paralelo, el Green es el entorno que se encuentra corriendo una versión diferente de la aplicación
+  * Una vez se encuentre listo y probado el entorno Green, el trafico de producción es redireccionado del entorno Blue al Green.
+  * Si se identifica un problema, puede hacer roll back revirtiendo el tráfico nuevamente al entorno Blue. 
+
+# Servicios AWS
+
+## Route 53
+
+* Route 53 es un servicio de DNS altamente disponible y escalable que direcciona las peticiones de los usuarios.
+* Route 53 con su servicio DNS permite a los administradores dirigir el trafico por una sencilla actualización de los registros DNS en la zona de hospedaje.
+* TTL puede ser ajustado para los registros de los recursos sean pequeños permitiendo que los cambios en los registros sean propagados rápidamente a los clientes.
+
+## Elastic Load Balancing
+
+* El balanceo de carga dustribuye el tráfico entrante de la aplicación a través de instancias EC2
+* El balanceador escalada respondiendo a la solicitudes entrantes, realiza verificaciones healt checking de los recursos Amazon EC2, y naturalmente se integra con otras herramientas WAS, como Auto Scaling.
+* ELB también ayuda a realizar helath checks de las instancias EC2 para dirigir el tráfico solo a las intancias saludables.
+
+## Auto Scaling
+* El Auto Scaling permite diferentes versiones en la configuración, es quien define las plantillas usadas para lanzar las instancias EC2, para ser asociadas a un grupo de auto-escalamiento y habilidtar los despliegues blue/green.
+
+* Las politicas de terminación y el estado Standby de Auto Scaling le permiten al desliegue Blue/Green
+  * Politicas de terminación en los grupos de auto escalamiento para determinar cuales instancias EC2 remover durante la acción de escalamiento.
+  * El Auto Scaling también permite colocar las instancias en un estado Standby, en lugar de terminarlas, que ayuuda a un roll back rápido cuando es necesario.
+* Auto Scaling con Elastic Load Balancing pueden ser usados para balancear y escalar el tráfico.
+
+
+
+
