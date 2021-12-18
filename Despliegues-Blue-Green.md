@@ -1,3 +1,6 @@
+Jayendra's Cloud Certification Blog
+[AWS Blue Green Deployment - Certification](https://jayendrapatil.com/aws-blue-green-deployment/#google_vignette)
+
 # Tabla de Contenido
 
 * [Despliegues Blue Green en AWS](#despliegues-blue-green-en-aws)
@@ -37,6 +40,22 @@
   * El Auto Scaling también permite colocar las instancias en un estado Standby, en lugar de terminarlas, que ayuuda a un roll back rápido cuando es necesario.
 * Auto Scaling con Elastic Load Balancing pueden ser usados para balancear y escalar el tráfico.
 
+## OpsWorks
+* OpsWorks tiene el concepto de Stacks, que son agrupamientos logicos de recursos de AWS con un proposito común y logicamente deben ser manejados juntos 
+* Los Stacks están hechos de una o más capas, cada capa representa un consjunto de instancias EC2 que sirven a un proposito particular, como hospedaje a base de datos o sirviendo a aplicaciones.
+* OpsWorks simplifica el clonado de stacks completos cuando se preparan entornos Blue_/Greeen.
 
+## Cloud Formation
+
+* CloudFormation ayuda a describir los recursos de AS a través de plantillas en JSON o YAML y proporciona capacidades de automatización para el aprovisionamiento  de entornos blue/green y facilitando actualizaciones para el cambio de trafico, ya sea a través de Route 53 DNS, Elastic Load Balancing, etc.
+* CloudFormation proporciona una estrategia de infraestructura como código, donde la infraestructura es aprovisionada y administrada usando código y técnicas de despligue de software, así como control de versionamiento y la integración continua, de mannera similar a como es tratado el código de una aplicación.
+
+## CloudWatch
+
+* El monitoreo de CloudWatch puede proveer una detección temprana de anomalias en un despligue blue/green.
+
+# Técnicas de Despliegue
+
+![DNS Routing usando Route53](https://jayendrapatil.com/wp-content/uploads/2017/03/Screen-Shot-2018-04-01-at-12.25.05-PM.png)
 
 
