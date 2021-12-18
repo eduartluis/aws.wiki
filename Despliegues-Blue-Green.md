@@ -1,4 +1,7 @@
+Tomado de
+
 Jayendra's Cloud Certification Blog
+
 [AWS Blue Green Deployment - Certification](https://jayendrapatil.com/aws-blue-green-deployment/#google_vignette)
 
 # Tabla de Contenido
